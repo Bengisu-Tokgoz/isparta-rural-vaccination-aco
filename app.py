@@ -1,11 +1,11 @@
-﻿# Konya Yemek Dağıtım Optimizasyonu
+﻿# Isparta Aşı Rota Planlama Optimizasyonu
 # Ant Colony Optimization ile TSP Çözümü
 
 import streamlit as st
 import pandas as pd
 from streamlit_folium import folium_static
 
-from google_maps import GoogleMapsService, get_konya_student_dormitories
+from google_maps import GoogleMapsService, get_isparta_villages
 from aco import AntColonyOptimizer
 from visualization import harita_olustur, yakinlasma_grafigi_ciz
 
@@ -14,9 +14,8 @@ st.set_page_config(page_title='Rota Optimizasyonu', layout='wide')
 
 
 def main():
-    
-    st.title('Karınca Kolonisi Optimizasyonu - Rota Planlama')
-    st.write('Konyada öğrenci yurtlarına yemek dağıtımı için en kısa rota')
+    st.title('Karınca Kolonisi Algoritması ile Yol Optimizasyonu - Isparta Aşı Dağıtımı')
+    st.write('Isparta il merkezinden çıkıp 15 köyde çocuklara aşı yapmak için en kısa rotayı bulun.')
     
     # API Key
     try:
@@ -30,6 +29,7 @@ def main():
     
     # Parametreler
     st.sidebar.header('Parametreler')
+    st.sidebar.header('Parametreler')
     alpha = st.sidebar.slider('Alpha', 0.1, 5.0, 1.0)
     beta = st.sidebar.slider('Beta', 0.1, 10.0, 2.0)
     rho = st.sidebar.slider('Rho', 0.01, 0.99, 0.5)
@@ -37,10 +37,10 @@ def main():
     n_iterations = st.sidebar.slider('İterasyon', 10, 200, 100)
     
     # Lokasyonlar
-    st.subheader('Teslimat Noktaları')
-    dormitories = get_konya_student_dormitories()
-    st.dataframe(pd.DataFrame(dormitories), use_container_width=True)
-    st.write(f'Toplam: {len(dormitories)} nokta')
+    st.subheader('Aşı Noktaları (Köyler)')
+    villages = get_isparta_villages()
+    st.dataframe(pd.DataFrame(villages), use_container_width=True)
+    st.write(f'Toplam: {len(villages)} nokta')
     
     # Başlat
     if st.button('Algoritmayı Başlat'):
@@ -53,10 +53,10 @@ def main():
             gmaps_service = GoogleMapsService(api_key)
             
             locations = []
-            for dorm in dormitories:
+            for village in villages:
                 try:
-                    lat, lng = gmaps_service.get_coordinates(dorm['address'])
-                    locations.append({'name': dorm['name'], 'address': dorm['address'], 'lat': lat, 'lng': lng})
+                    lat, lng = gmaps_service.get_coordinates(village['address'])
+                    locations.append({'name': village['name'], 'address': village['address'], 'lat': lat, 'lng': lng})
                 except:
                     pass
             

@@ -1,19 +1,18 @@
-# 🐜 Karınca Kolonisi Optimizasyonu - Konya Yemek Dağıtım Rotası
+# 🐜 Karınca Kolonisi Optimizasyonu - Isparta Kırsal Aşı Dağıtım Rotası
 
 ## 📋 Proje Özeti
 
-Bu proje, **Ant Colony Optimization (ACO)** algoritması kullanarak Konya'daki 20 öğrenci yurduna yapılacak yemek dağıtımının en kısa rotasını hesaplayan akademik bir uygulamadır.
+Bu proje, **Ant Colony Optimization (ACO)** algoritması ile Isparta il merkezinden çıkan bir sağlık bakanlığı ekibinin, kırsaldaki 15 köyde çocuklara aşı yapmak için en kısa rotayı bulmasını sağlar.
 
-**Google Maps API** ile gerçek sürüş mesafeleri kullanılarak TSP (Travelling Salesman Problem) çözümü yapılmaktadır.
+**Google Maps API** ile köyler arası gerçek sürüş mesafeleri kullanılarak TSP (Travelling Salesman Problem) çözümü yapılır.
 
 ---
 
 ## 🎯 Proje Hedefleri
 
-- ✅ Toplam dağıtım mesafesini minimize etmek
-- ✅ Yakıt maliyetini düşürmek
-- ✅ Teslimat süresini optimize etmek
-- ✅ Yemeklerin soğumasını önlemek
+- ✅ Toplam yolculuk mesafesini veya süreyi minimize etmek
+- ✅ Zaman ve yakıt maliyetini azaltmak
+- ✅ Aşı ekibinin verimliliğini artırmak
 
 ---
 
@@ -40,10 +39,10 @@ project/
 ├── google_maps.py          # Google Maps API servisi
 ├── visualization.py        # Görselleştirme fonksiyonları
 ├── requirements.txt        # Python bağımlılıkları
-├── .gitignore             # Git ignore kuralları
-├── README.md              # Bu dosya
+├── .gitignore              # Git ignore kuralları
+├── README.md               # Bu dosya
 └── .streamlit/
-    └── secrets.toml       # API anahtarı (GİZLİ)
+    └── secrets.toml        # API anahtarı (GİZLİ)
 ```
 
 ---
@@ -58,180 +57,73 @@ pip install -r requirements.txt
 
 ### 2. Google Maps API Key Alın
 
-1. [Google Cloud Console](https://console.cloud.google.com/) adresine gidin
-2. Yeni bir proje oluşturun
-3. **APIs & Services** > **Credentials** bölümüne gidin
-4. **Create Credentials** > **API Key** seçin
-5. Aşağıdaki API'leri aktif edin:
-   - ✅ **Geocoding API**
-   - ✅ **Distance Matrix API**
-
-### 3. API Anahtarını Yapılandırın
-
-`.streamlit/secrets.toml` dosyasını açın ve API anahtarınızı ekleyin:
-
-```toml
-GOOGLE_MAPS_API_KEY = "AIzaSy..."
-```
-
-⚠️ **ÖNEMLİ:** Bu dosyayı asla GitHub'a yüklemeyin!
-
----
-
-## ▶️ Çalıştırma
-
-```powershell
-streamlit run app.py
-```
-
-Tarayıcınızda otomatik olarak `http://localhost:8501` açılacaktır.
-
----
-
-## 🐜 ACO Algoritması Parametreleri
-
-| Parametre | Açıklama | Varsayılan Değer |
-|-----------|----------|------------------|
-| **Alpha (α)** | Feromon etkisi - Geçmiş deneyimlerin önemi | 1.0 |
-| **Beta (β)** | Mesafe etkisi - Yakın lokasyonların önemi | 2.0 |
-| **Rho (ρ)** | Buharlaşma oranı - Eski bilgilerin unutulma hızı | 0.5 |
-| **Karınca Sayısı** | Her iterasyonda çözüm arayan karınca sayısı | 20 |
-| **İterasyon** | Algoritmanın tekrar sayısı | 100 |
-
----
-
-## 📊 Uygulama Özellikleri
-
-### ✅ Gerçekleştirilen İşlevler
-
-1. **Geocoding**: 21 lokasyonun (1 merkez + 20 yurt) koordinatlarını alır
-2. **Distance Matrix**: Google Maps'ten gerçek sürüş mesafelerini hesaplar
-3. **ACO Optimizasyonu**: En kısa rotayı bulur
-4. **Görselleştirme**:
-   - 🗺️ İnteraktif harita (Folium)
-   - 📈 Yakınsama grafiği (Matplotlib)
-   - 📋 Rota detay tablosu
-
-### 📈 Çıktılar
-
-- ✅ Optimum rota sıralaması
-- ✅ Toplam mesafe (km)
-- ✅ İterasyon bazlı iyileşme grafiği
-- ✅ Harita üzerinde görsel rota
-- ✅ Yakıt tüketimi ve maliyet tahmini
-
----
-
-## 🧪 Örnek Kullanım Senaryosu
-
-**Senaryo:** Konya merkezden çıkan bir yemek dağıtım aracı, 20 öğrenci yurduna yemek dağıtacak.
-
-**Adımlar:**
-
-1. Uygulamayı başlatın
-2. Sol menüden ACO parametrelerini ayarlayın
-3. "Algoritmayı Başlat" butonuna tıklayın
-4. Sonuçları inceleyin:
-   - En kısa rota
-   - Toplam mesafe
-   - Harita üzerinde görselleştirme
-
----
-
-## 🔬 Algoritma Detayları
-
-### ACO Çalışma Prensibi
-
-1. **Başlangıç**: Her karınca rastgele bir rota oluşturur
-2. **Feromon Bırakma**: Kısa rotalar daha fazla feromon bırakır
-3. **Olasılıksal Seçim**: Sonraki karıncalar feromon yoğunluğuna göre karar verir
-4. **Buharlaşma**: Eski feromonlar zamanla azalır
-5. **İterasyon**: Süreç tekrarlanır ve en iyi rota ortaya çıkar
-
-### Matematiksel Model
-
-**Olasılık Fonksiyonu:**
+- [Google Cloud Console](https://console.cloud.google.com/) üzerinden bir API anahtarı oluşturun.
+- `.streamlit/secrets.toml` dosyasına aşağıdaki gibi ekleyin:
 
 ```
-P(i,j) = (τ_ij^α * η_ij^β) / Σ(τ_ik^α * η_ik^β)
+[GOOGLE_MAPS_API_KEY]
+GOOGLE_MAPS_API_KEY = "YOUR_API_KEY_HERE"
 ```
 
-- `τ_ij`: i-j arasındaki feromon yoğunluğu
-- `η_ij`: i-j arasındaki görünürlük (1/mesafe)
-- `α`: Feromon etkisi
-- `β`: Mesafe etkisi
+---
 
-**Feromon Güncelleme:**
+## 🗺️ Senaryo ve Kullanım
 
-```
-τ_ij = (1 - ρ) * τ_ij + Δτ_ij
-Δτ_ij = Q / L
-```
+### Senaryo
+Bir sağlık bakanlığı ekibi, Isparta il merkezinden çıkıp aşağıdaki köylerde çocuklara aşı yapacaktır:
 
-- `ρ`: Buharlaşma oranı
-- `Q`: Feromon yoğunluğu sabiti
-- `L`: Tur mesafesi
+- Isparta İl Merkezi (Başlangıç)
+- Aksu Köyü
+- Atabey Köyü
+- Eğirdir Köyü
+- Gelendost Köyü
+- Gönen Köyü
+- Keçiborlu Köyü
+- Senirkent Köyü
+- Sütçüler Köyü
+- Şarkikaraağaç Köyü
+- Uluborlu Köyü
+- Yalvaç Köyü
+- Yenişarbademli Köyü
+- Kuleönü Köyü
+- Savköy Köyü
+- Gölcük Köyü
+
+Amaç: İl merkezinden çıkıp tüm köyleri dolaşıp tekrar merkeze dönen en kısa rotayı bulmak.
+
+### Adımlar
+1. **Köy Listesinin Belirlenmesi**
+    - Köylerin adresleri ve isimleri kodda tanımlıdır.
+2. **Google Maps API ile Mesafe Hesabı**
+    - Köyler arası yol mesafeleri (driving distance) alınarak mesafe matrisi oluşturulur.
+3. **Karınca Kolonisi Algoritması (ACO)**
+    - Python ile en kısa turu bulan ACO algoritması çalıştırılır.
+    - Parametreler (α, β, buharlaşma oranı, karınca sayısı, iterasyon sayısı) kullanıcı tarafından ayarlanabilir.
+4. **Streamlit Arayüzü**
+    - Kullanıcı köyleri görür, algoritmayı başlatır, sonuçları harita ve grafik olarak izler.
+    - Zorunlu özellikler:
+        - En kısa yolun harita üzerinde çizimi
+        - İterasyonlara göre en kısa mesafe grafiği
+        - Parametre ayarları
+5. **Gizlilik ve Güvenlik**
+    - API anahtarınızı gizli dosyada tutun, .gitignore ile koruyun.
 
 ---
 
-## 📍 Konya Lokasyonları
-
-Proje kapsamında kullanılan 21 lokasyon:
-
-1. Merkez Depo (Başlangıç noktası)
-2. KYK Alaeddin Keykubat Yurdu
-3. KYK Selçuklu Yurdu
-4. KYK Mevlana Yurdu
-5. Özel Bilim Yurdu
-6. ... (toplam 20 yurt)
+## 📊 Arayüz Özellikleri
+- Köy listesi ve harita
+- Parametre ayarları (karınca sayısı, iterasyon, α, β, buharlaşma oranı)
+- En kısa yolun harita üzerinde gösterimi
+- İterasyonlara göre mesafe grafiği
 
 ---
 
-## 🛡️ Güvenlik
-
-- ✅ API anahtarı kod içinde yer almaz
-- ✅ `.gitignore` ile secrets.toml korunur
-- ✅ Environment variables kullanılır
-
----
-
-## 📝 Geliştirici Notları
-
-### Optimizasyon İpuçları
-
-- **Karınca sayısını artırın** → Daha iyi çözüm, daha uzun süre
-- **İterasyon sayısını artırın** → Daha fazla yakınsama
-- **Beta değerini artırın** → Yakın mesafelere daha fazla öncelik
-- **Rho değerini düşürün** → Feromonlar daha uzun kalır
-
-### Performans
-
-- Google Maps API çağrıları 1-2 dakika sürebilir
-- Distance Matrix API limitleri nedeniyle batch işleme yapılır
-- Büyük şehir sayıları için API quota kontrolü gerekebilir
+## ⚠️ Notlar
+- API anahtarınızı kimseyle paylaşmayın.
+- Her öğrenci kendi anahtarını kullanmalıdır.
+- Fazladan köy ekleyebilirsiniz.
 
 ---
 
-## 🎓 Akademik Referanslar
-
-- Dorigo, M., & Stützle, T. (2004). *Ant Colony Optimization*. MIT Press.
-- Lawler, E. L., et al. (1985). *The Traveling Salesman Problem*. Wiley.
-
----
-
-## 📧 İletişim
-
-Proje ile ilgili sorularınız için:
-- 📧 Email: [email korumalı]
-- 🎓 Ders: Optimizasyon Algoritmaları
-- 🏫 Üniversite: [Üniversite Adı]
-
----
-
-## 📄 Lisans
-
-Bu proje akademik amaçlı geliştirilmiştir.
-
----
-
-**⭐ Başarılı bir optimizasyon!**
+## Lisans
+MIT

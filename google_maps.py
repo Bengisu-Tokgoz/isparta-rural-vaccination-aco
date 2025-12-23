@@ -110,98 +110,29 @@ class GoogleMapsService:
         return distance_matrix_m / 1000.0  # metre -> km
 
 
-def get_konya_student_dormitories() -> List[Dict[str, str]]:
+def get_isparta_villages() -> List[Dict[str, str]]:
     """
-    Konya'daki 20 öğrenci yurdunun adresleri
+    Isparta il merkezi ve 15 köyün adresleri (Sağlık Bakanlığı aşı ekibi senaryosu)
     
     Returns:
         Lokasyon bilgileri (name, address)
     """
-    dormitories = [
-        {
-            "name": "Merkez Depo (Başlangıç)",
-            "address": "Mevlana Cd., Karatay/Konya"
-        },
-        {
-            "name": "KYK Alaeddin Keykubat Yurdu",
-            "address": "Parsana Mahallesi, Konya"
-        },
-        {
-            "name": "KYK Selçuklu Yurdu",
-            "address": "Selçuklu, Konya"
-        },
-        {
-            "name": "KYK Mevlana Yurdu",
-            "address": "Aziziye Mahallesi, Meram/Konya"
-        },
-        {
-            "name": "Özel Bilim Yurdu",
-            "address": "Feritpaşa Mahallesi, Selçuklu/Konya"
-        },
-        {
-            "name": "Akabe Öğrenci Yurdu",
-            "address": "Beyhekim Mahallesi, Selçuklu/Konya"
-        },
-        {
-            "name": "Şems-i Tebrizi Yurdu",
-            "address": "Horozluhan Mahallesi, Karatay/Konya"
-        },
-        {
-            "name": "Yıldız Öğrenci Apartı",
-            "address": "Bosna Hersek Mahallesi, Selçuklu/Konya"
-        },
-        {
-            "name": "Medine Kız Yurdu",
-            "address": "Dumlupınar Mahallesi, Meram/Konya"
-        },
-        {
-            "name": "Hacıveyiszade Yurdu",
-            "address": "Hacıveyiszade Mahallesi, Karatay/Konya"
-        },
-        {
-            "name": "Başak Öğrenci Evi",
-            "address": "Fevzi Çakmak Mahallesi, Karatay/Konya"
-        },
-        {
-            "name": "Gençlik Kampüsü",
-            "address": "Sancak Mahallesi, Selçuklu/Konya"
-        },
-        {
-            "name": "Nur Öğrenci Yurdu",
-            "address": "Sahip Ata Mahallesi, Meram/Konya"
-        },
-        {
-            "name": "Üniversite Öğrenci Apartı",
-            "address": "Yazır Mahallesi, Selçuklu/Konya"
-        },
-        {
-            "name": "Kardeşlik Yurdu",
-            "address": "Şeker Mahallesi, Selçuklu/Konya"
-        },
-        {
-            "name": "Akademi Öğrenci Yurdu",
-            "address": "Hanaybaşı Mahallesi, Selçuklu/Konya"
-        },
-        {
-            "name": "Beyaz Zambak Kız Yurdu",
-            "address": "Bedir Mahallesi, Selçuklu/Konya"
-        },
-        {
-            "name": "Genç KOMEK Yurdu",
-            "address": "Yeni Meram, Meram/Konya"
-        },
-        {
-            "name": "Öğrenci Konakları",
-            "address": "Erenköy Mahallesi, Selçuklu/Konya"
-        },
-        {
-            "name": "Karaman Yolu Öğrenci Evi",
-            "address": "Hacıkaymak Mahallesi, Selçuklu/Konya"
-        },
-        {
-            "name": "Otogar Öğrenci Apartı",
-            "address": "Türmeyik Mahallesi, Karatay/Konya"
-        }
+    villages = [
+        {"name": "Isparta İl Merkezi (Başlangıç)", "address": "Isparta Merkez, Isparta"},
+        {"name": "Aksu Köyü", "address": "Aksu, Isparta"},
+        {"name": "Atabey Köyü", "address": "Atabey, Isparta"},
+        {"name": "Eğirdir Köyü", "address": "Eğirdir, Isparta"},
+        {"name": "Gelendost Köyü", "address": "Gelendost, Isparta"},
+        {"name": "Gönen Köyü", "address": "Gönen, Isparta"},
+        {"name": "Keçiborlu Köyü", "address": "Keçiborlu, Isparta"},
+        {"name": "Senirkent Köyü", "address": "Senirkent, Isparta"},
+        {"name": "Sütçüler Köyü", "address": "Sütçüler, Isparta"},
+        {"name": "Şarkikaraağaç Köyü", "address": "Şarkikaraağaç, Isparta"},
+        {"name": "Uluborlu Köyü", "address": "Uluborlu, Isparta"},
+        {"name": "Yalvaç Köyü", "address": "Yalvaç, Isparta"},
+        {"name": "Yenişarbademli Köyü", "address": "Yenişarbademli, Isparta"},
+        {"name": "Kuleönü Köyü", "address": "Kuleönü, Isparta"},
+        {"name": "Savköy Köyü", "address": "Savköy, Isparta"},
+        {"name": "Gölcük Köyü", "address": "Gölcük, Isparta"}
     ]
-    
-    return dormitories
+    return villages

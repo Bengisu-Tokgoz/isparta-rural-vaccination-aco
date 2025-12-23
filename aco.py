@@ -89,7 +89,7 @@ class AntColonyOptimizer:
             Seçilen şehir indeksi
         """
         # Olasılık hesaplama: P_ij = (τ_ij^α * η_ij^β) / Σ(τ_ik^α * η_ik^β)
-        probabilities = []
+        probabilities = [] 
         
         for city in unvisited_cities:
             pheromone = self.pheromone_matrix[current_city][city] ** self.alpha
